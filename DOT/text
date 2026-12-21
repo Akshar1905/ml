@@ -1,0 +1,333 @@
+Topic 1 – Data Preprocessing
+Q1. Data Preprocessing using Breast Cancer Dataset
+Q1. What is data preprocessing?
+Data preprocessing is the process of converting raw data into a clean and suitable format before applying machine learning algorithms. It includes handling missing values, removing errors, scaling and transforming data.
+Q2. What is missing data? How can we handle it?
+Missing data refers to values that are not available in a dataset. We can handle it by:
+	•	Removing rows or columns.  
+	•	Replacing missing values with mean.  
+	•	Replacing missing values with median.  
+	•	Replacing missing values with mode.  
+Q3. What is SimpleImputer?
+SimpleImputer is a Scikit-learn class used to replace missing values using strategies such as mean, median, most frequent or a constant value.
+Q4. What is the difference between mean and median imputation?
+	•	Mean imputation replaces missing values with the average of available values.  
+	•	Median imputation replaces missing values with the middle value after sorting.  
+Median is generally more robust to extreme values.
+Q5. What is feature scaling?
+Feature scaling is the process of bringing numerical features into a similar range so that features with larger values do not dominate machine learning algorithms.
+Q6. What is Standardization?
+Standardization transforms data so that its mean becomes approximately 0 and standard deviation becomes approximately 1.
+Formula:
+\[ Z=\frac{X-\mu}{\sigma} \]
+Q7. What is outlier detection?
+Outlier detection is the process of identifying observations that are significantly different from most other observations.
+Q8. What is the IQR method?
+IQR stands for Interquartile Range.
+\[ IQR=Q3-Q1 \]
+Outliers are commonly identified as values below:
+\[ Q1-1.5(IQR) \]
+or above:
+\[ Q3+1.5(IQR) \]
+Q9. What is PowerTransformer?
+PowerTransformer is used to make numerical data more Gaussian-like and reduce the effect of skewness. It supports transformations such as Yeo-Johnson and Box-Cox.
+Q10. What is the Breast Cancer dataset?
+It is a built-in Scikit-learn dataset containing 569 samples and 30 numerical features. It is used for binary classification of breast cancer cases.
+Q2. Data Preprocessing using Wine Dataset
+Q1. What is Min-Max Scaling?
+Min-Max Scaling transforms values into a specified range, generally 0 to 1.
+\[ X'=\frac{X-X_{min}}{X_{max}-X_{min}} \]
+Q2. Difference between StandardScaler and MinMaxScaler?
+StandardScaler
+MinMaxScaler
+Mean becomes 0
+Values generally range from 0 to 1
+Standard deviation becomes 1
+Uses minimum and maximum
+Does not restrict values to a fixed range
+Sensitive to extreme values
+Q3. What is the Wine dataset?
+The Wine dataset is a built-in Scikit-learn dataset containing 178 samples, 13 numerical features and 3 wine classes.
+Q4. Why is preprocessing important before machine learning?
+It improves data quality, makes features comparable, handles missing values and helps algorithms learn more effectively.
+Topic 2 – Feature Engineering and Feature Selection
+Q3. Feature Selection using Breast Cancer Dataset
+Q1. What is feature engineering?
+Feature engineering is the process of creating, modifying or transforming existing features to improve the performance of a machine learning model.
+Q2. What is feature selection?
+Feature selection is the process of selecting the most relevant features from a dataset and removing unnecessary or less important features.
+Q3. Why is feature selection important?
+	•	Reduces model complexity.  
+	•	Removes irrelevant features.  
+	•	Reduces training time.  
+	•	Can improve model performance.  
+	•	Makes the model easier to interpret.  
+Q4. What is SelectKBest?
+SelectKBest is a feature selection method in Scikit-learn that selects the K highest-scoring features based on a statistical scoring function.
+Q5. What is ANOVA F-test?
+ANOVA F-test is a statistical technique used to measure how strongly a feature is related to the target classes.
+In our practical, we used f_classif as the scoring function.
+Q6. What is RFE?
+RFE stands for Recursive Feature Elimination. It repeatedly trains a model and removes the least important features until the required number of features remains.
+Q7. Difference between SelectKBest and RFE?
+	•	SelectKBest selects features using statistical scores.  
+	•	RFE selects features by repeatedly training an estimator and eliminating less important features.  
+Q8. What is Logistic Regression?
+Logistic Regression is a supervised classification algorithm used to predict the probability of a data point belonging to a particular class.
+Q9. What is data leakage?
+Data leakage occurs when information from the testing dataset is unintentionally used during model training, leading to misleading evaluation results.
+Q4. Feature Engineering using Digits Dataset
+Q1. What is the Digits dataset?
+It is a Scikit-learn dataset containing 1,797 handwritten digit images. Each image has 8 × 8 pixels, resulting in 64 original features.
+Q2. What is dimensionality reduction?
+Dimensionality reduction is the process of reducing the number of input features while retaining important information.
+Q3. What is a pixel?
+A pixel is the smallest unit of a digital image. In the Digits dataset, pixel intensity values represent the appearance of handwritten digits.
+Q4. What are row-wise and column-wise features?
+	•	Row-wise features calculate the sum of pixel intensities in each image row.  
+	•	Column-wise features calculate the sum of pixel intensities in each image column.  
+Q5. Why do we use Chi-Square in SelectKBest?
+Chi-Square measures the relationship between non-negative feature values and class labels. It can be used for selecting relevant features in classification problems.
+Q6. Why is Logistic Regression used in this practical?
+It is used as a classification model to predict handwritten digits and compare performance before and after feature engineering.
+Topic 3 – Regression Techniques
+Q5. Regression using Diabetes Dataset
+Q1. What is regression?
+Regression is a supervised machine learning technique used to predict continuous numerical values based on input features.
+Q2. What is Linear Regression?
+Linear Regression is an algorithm that models the relationship between independent variables and a dependent variable using a linear equation.
+\[ Y=mX+c \]
+Where:
+	•	Y = Predicted output.  
+	•	X = Input feature.  
+	•	m = Slope.  
+	•	c = Intercept.  
+Q3. What is Ridge Regression?
+Ridge Regression is a regularized linear regression technique that adds an L2 penalty to reduce large coefficient values and help prevent overfitting.
+Q4. What is Lasso Regression?
+Lasso Regression is a regularized linear regression technique that adds an L1 penalty. It can reduce some coefficients to exactly zero, effectively performing feature selection.
+Q5. Difference between Ridge and Lasso Regression?
+Ridge Regression
+Lasso Regression
+Uses L2 regularization
+Uses L1 regularization
+Shrinks coefficients
+Can make coefficients zero
+Usually retains all features
+Can perform feature selection
+Q6. What is regularization?
+Regularization is a technique used to reduce overfitting by adding a penalty to the model's loss function.
+Q7. What is MAE?
+Mean Absolute Error measures the average absolute difference between actual and predicted values.
+\[ MAE=\frac{1}{n}\sum |y_i-\hat y_i| \]
+Q8. What is MSE?
+Mean Squared Error measures the average squared difference between actual and predicted values.
+\[ MSE=\frac{1}{n}\sum(y_i-\hat y_i)^2 \]
+Q9. What is RMSE?
+Root Mean Squared Error is the square root of MSE. It measures prediction error in the same units as the target variable.
+Q10. What is R² Score?
+R² Score measures how much of the variation in the target variable is explained by the regression model. A value closer to 1 generally indicates a better fit.
+Q11. What is the Diabetes dataset?
+It is a Scikit-learn regression dataset containing 442 samples and 10 input features. It is used to predict a quantitative measure of disease progression.
+Q6. Regression using California Housing Dataset
+Q1. What is the California Housing dataset?
+It is a dataset containing information about housing districts in California. It has 20,640 samples and 8 numerical input features.
+Q2. What is the target variable in California Housing?
+The target variable represents the median house value for a particular district, expressed in units of $100,000.
+Q3. What are independent and dependent variables?
+	•	Independent variables are input features used for prediction.  
+	•	Dependent variables are the output values we want to predict.  
+Q4. Why do we split data into training and testing sets?
+Training data is used to train the model, while testing data is used to evaluate its performance on unseen observations.
+Q5. What is overfitting?
+Overfitting occurs when a model learns the training data too closely, including noise, and performs poorly on unseen data.
+Q6. What is underfitting?
+Underfitting occurs when a model is too simple to capture the actual patterns in the data.
+Q7. What is a Pipeline in Scikit-learn?
+A Pipeline combines multiple preprocessing and machine learning steps into a single workflow. For example, StandardScaler followed by Linear Regression.
+Topic 4 – Classification Algorithms
+Q7. Classification using Breast Cancer Dataset
+Q1. What is classification?
+Classification is a supervised machine learning technique used to predict categories or class labels.
+Q2. What is a Decision Tree?
+A Decision Tree is a supervised algorithm that makes predictions using a tree-like structure of decision rules.
+Q3. What are root node, decision node and leaf node?
+	•	Root node: The starting point of the tree.  
+	•	Decision node: A node where a condition is checked.  
+	•	Leaf node: The final prediction or output.  
+Q4. What is K-Nearest Neighbors (KNN)?
+KNN is a supervised learning algorithm that classifies a data point based on the majority class of its K nearest neighbours.
+Q5. What is the role of K in KNN?
+K represents the number of nearest neighbours considered while making a prediction.
+Q6. What is Naive Bayes?
+Naive Bayes is a probabilistic classification algorithm based on Bayes' theorem. It assumes that features are conditionally independent given the class.
+Q7. What is Gaussian Naive Bayes?
+Gaussian Naive Bayes is a Naive Bayes classifier that assumes numerical features follow a Gaussian or normal distribution within each class.
+Q8. What is SVM?
+Support Vector Machine is a supervised learning algorithm used for classification and regression. It tries to find an optimal decision boundary between classes.
+Q9. What is a kernel in SVM?
+A kernel helps SVM model nonlinear relationships by implicitly mapping data into a higher-dimensional feature space.
+Q10. What is an RBF kernel?
+RBF stands for Radial Basis Function. It is a commonly used SVM kernel that can create nonlinear decision boundaries.
+Q11. What is a confusion matrix?
+A confusion matrix is a table used to evaluate classification performance by comparing actual and predicted class labels.
+For binary classification, it contains:
+	•	True Positive (TP)  
+	•	True Negative (TN)  
+	•	False Positive (FP)  
+	•	False Negative (FN)  
+Q12. What is precision?
+Precision measures how many predicted positive observations are actually positive.
+\[ Precision=\frac{TP}{TP+FP} \]
+Q13. What is recall?
+Recall measures how many actual positive observations are correctly identified.
+\[ Recall=\frac{TP}{TP+FN} \]
+Q14. What is F1-score?
+F1-score is the harmonic mean of precision and recall.
+\[ F1=2\times\frac{Precision\times Recall}{Precision+Recall} \]
+Q15. What is accuracy?
+Accuracy measures the percentage of total predictions that are correct.
+\[ Accuracy=\frac{Correct\ Predictions}{Total\ Predictions} \]
+Q8. Classification using Wine Dataset
+Q1. Why is the Wine dataset used for classification?
+It contains 13 numerical features and three different wine classes, making it useful for testing multiclass classification algorithms.
+Q2. What is multiclass classification?
+Multiclass classification is a classification problem where the model predicts one class from more than two possible classes.
+Q3. What is the difference between binary and multiclass classification?
+	•	Binary classification has two possible classes.  
+	•	Multiclass classification has three or more possible classes.  
+Q4. Why is feature scaling important for KNN and SVM?
+Both algorithms depend on distances or feature-space geometry. Scaling prevents large-range features from dominating the model.
+Q9. Classification using Digits Dataset
+Q1. What is handwritten digit recognition?
+It is a classification task where a machine learning model identifies handwritten digits from images.
+Q2. How many classes are present in the Digits dataset?
+There are 10 classes, representing digits from 0 to 9.
+Q3. What is a classification report?
+A classification report displays precision, recall, F1-score and support for each class.
+Q4. What is support in a classification report?
+Support is the number of actual occurrences of each class in the test dataset.
+Q5. What is weighted average?
+Weighted average calculates the average metric for all classes while considering the number of samples belonging to each class.
+Topic 5 – Ensemble Learning
+Q10. Comparative Analysis of Ensemble Classifiers
+Q1. What is ensemble learning?
+Ensemble learning is a machine learning technique that combines multiple models to improve prediction performance compared with individual models.
+Q2. What are the main types of ensemble learning?
+	1	Bagging  
+	2	Boosting  
+	3	Stacking  
+Q3. What is Bagging?
+Bagging stands for Bootstrap Aggregating. It trains multiple models on different bootstrap samples of the training data and combines their predictions.
+Q4. What is Boosting?
+Boosting is an ensemble technique that trains models sequentially, where later models focus on correcting errors made by earlier models.
+Q5. What is Random Forest?
+Random Forest is an ensemble algorithm that combines multiple decision trees and uses majority voting for classification.
+Q6. What is the difference between Decision Tree and Random Forest?
+	•	Decision Tree uses a single tree.  
+	•	Random Forest combines multiple decision trees.  
+	•	Random Forest generally provides more stable predictions and helps reduce overfitting.  
+Q7. What is AdaBoost?
+AdaBoost stands for Adaptive Boosting. It sequentially trains weak learners and gives more importance to observations that were misclassified by previous learners.
+Q8. What is a weak learner?
+A weak learner is a model that performs slightly better than random guessing. Decision stumps are commonly used as weak learners in AdaBoost.
+Q9. What is Gradient Boosting?
+Gradient Boosting is an ensemble technique that builds models sequentially, with each new model trying to reduce the errors of the combined previous models.
+Q10. What is XGBoost?
+XGBoost stands for Extreme Gradient Boosting. It is an optimized gradient boosting algorithm that uses regularization and efficient computation to improve model performance.
+Q11. Difference between Bagging and Boosting?
+Bagging
+Boosting
+Models can be trained independently
+Models are trained sequentially
+Uses bootstrap samples
+Focuses on previous errors
+Mainly reduces variance
+Can reduce bias and variance
+Example: Random Forest
+Examples: AdaBoost, Gradient Boosting
+Q12. What is feature importance?
+Feature importance indicates how much each input feature contributes to the predictions of a trained model.
+Q11. Wine Classification using Ensemble Learning
+Q1. Why do we use ensemble classifiers?
+They combine multiple learners to improve predictive performance, stability and generalization.
+Q2. Can ensemble learning be used for multiclass classification?
+Yes. Algorithms such as Random Forest, AdaBoost, Gradient Boosting and XGBoost can perform multiclass classification.
+Q3. Why do we use confusion matrices to compare ensemble models?
+A confusion matrix helps identify correct and incorrect predictions for every class, making it easier to analyse classification errors.
+Q4. Which metrics are used to evaluate ensemble models?
+Accuracy, precision, recall and F1-score are commonly used.
+Q12. Ensemble-Based Digit Classification
+Q1. Why is the Digits dataset suitable for ensemble learning?
+It contains handwritten digit images represented by numerical pixel values and has 10 classes, allowing us to compare different ensemble classifiers.
+Q2. What is majority voting?
+Majority voting is a method in which the class receiving the highest number of votes from individual models becomes the final predicted class.
+Q3. What is the difference between Random Forest and XGBoost?
+Random Forest builds multiple decision trees using bagging, whereas XGBoost builds trees sequentially using boosting.
+Q4. What is ROC-AUC?
+ROC-AUC measures the ability of a classification model to distinguish between classes. ROC represents the Receiver Operating Characteristic curve, and AUC is the area under that curve.
+Topic 6 – Clustering and Association Rule Mining
+Q13. Comparative Clustering Analysis using Iris Dataset
+Q1. What is clustering?
+Clustering is an unsupervised learning technique that groups similar data points based on their characteristics.
+Q2. What is K-Means Clustering?
+K-Means divides data into K clusters by assigning each data point to the nearest cluster centroid.
+Q3. What is a centroid?
+A centroid is the mean position of all data points belonging to a cluster.
+Q4. What is Hierarchical Agglomerative Clustering?
+It is a bottom-up clustering method that initially considers every data point as a separate cluster and repeatedly merges the closest clusters.
+Q5. What is the difference between K-Means and Hierarchical Clustering?
+	•	K-Means uses cluster centroids.  
+	•	Hierarchical clustering merges clusters based on their distance.  
+	•	K-Means requires the number of clusters beforehand.  
+	•	Hierarchical clustering builds a hierarchy of clusters.  
+Q6. What is Silhouette Score?
+Silhouette Score evaluates how well data points fit into their own clusters compared with other clusters.
+Its range is -1 to +1.
+Q7. What does a negative Silhouette Score indicate?
+It indicates that a data point may be assigned to an incorrect cluster or is closer to another cluster.
+Q8. What is PCA?
+PCA stands for Principal Component Analysis. It is a dimensionality reduction technique used to represent data using fewer components while retaining as much variation as possible.
+Q9. Why do we use PCA in clustering practicals?
+We use PCA to reduce high-dimensional data into two dimensions so that clusters can be visualized using a scatter plot.
+Q14. Customer Segmentation using Wine Dataset
+Q1. What is customer segmentation?
+Customer segmentation is the process of dividing customers into groups based on similarities in their characteristics, interests or purchasing behaviour.
+Q2. Why is clustering used for customer segmentation?
+Clustering helps identify groups with similar characteristics without requiring predefined customer labels.
+Q3. How do we determine the suitable number of clusters?
+We can test different cluster counts and compare their Silhouette Scores. The highest score among the tested values indicates the best candidate according to this metric.
+Q4. What is the Wine dataset?
+It contains 178 samples, 13 numerical features and three wine classes.
+Q5. What is the purpose of comparing K-Means and Hierarchical Clustering?
+It helps us understand which algorithm produces better-separated clusters for the given dataset.
+Q15. Market Basket Analysis using Apriori
+Q1. What is Market Basket Analysis?
+Market Basket Analysis is a data mining technique used to discover products that are frequently purchased together.
+Q2. What is the Apriori algorithm?
+Apriori is an association rule mining algorithm used to identify frequent itemsets in transactional data.
+Q3. What is an itemset?
+An itemset is a collection of one or more items appearing together in a transaction.
+Q4. What is a frequent itemset?
+A frequent itemset is an item or group of items whose support is greater than or equal to the minimum support threshold.
+Q5. What is Support?
+Support measures how frequently an itemset occurs in the complete transaction dataset.
+Q6. What is Confidence?
+Confidence measures the probability of purchasing the consequent item when the antecedent item is purchased.
+Q7. What is Lift?
+Lift measures the strength of association between two items.
+Q8. What does Lift greater than 1 indicate?
+It indicates a positive association between the items.
+Q9. What does Lift equal to 1 indicate?
+It indicates that the items are independent according to the lift measure.
+Q10. What does Lift less than 1 indicate?
+It indicates a negative association between the items.
+Q11. What is TransactionEncoder?
+TransactionEncoder converts transaction lists into a Boolean table in which rows represent transactions and columns represent items.
+Q12. What is the purpose of minimum support and minimum confidence?
+	•	Minimum support filters out itemsets that occur too rarely.  
+	•	Minimum confidence filters out association rules that are not sufficiently reliable according to the selected threshold.  
+Q13. What is an association rule?
+An association rule represents a relationship between itemsets, usually written as:
+\[ A\rightarrow B \]
+It means that transactions containing A are associated with transactions containing B.
